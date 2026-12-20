@@ -11703,10 +11703,10 @@ $('offline').onclick=async()=>{
   await new Promise((resolve,reject)=>{
    const channel=new MessageChannel();
    let timer;
-   function reset(){clearTimeout(timer);timer=setTimeout(()=>reject(Error('下载超时，请重试。')),180000)}
+   function reset(){clearTimeout(timer);timer=setTimeout(()=>reject(Error('下载超时，请重试。')),300000)}
    reset();
    channel.port1.onmessage=({data})=>{
-    if(data.progress){note.textContent='已校验 '+data.progress+' / '+data.total+' 个文件';reset();return}
+    if(data.type==='parts'){note.textContent=data.text;reset();return}if(data.progress){note.textContent='已校验 '+data.progress+' / '+data.total+' 个文件';reset();return}
     clearTimeout(timer);channel.port1.close();
     if(data.ok)resolve();else reject(Error('下载或校验失败，请检查网络与可用空间后重试。'))
    };
@@ -11858,15 +11858,20 @@ function go(submit){
   report(caption,note+(msg||out||(s==='AC'?'全部测试通过。':'请检查程序后重试。')),s==='AC'?'ok':'bad')
  }
  function wait(n,s,m){clearTimeout(timer);timer=setTimeout(()=>finish(s,m),n)}
- $('state').textContent='准备编译器…';wait(180000,'ERR','下载超时，请检查网络后重试。');
+ $('state').textContent='准备编译器…';wait(300000,'ERR','下载超时，请检查网络后重试。');
  try{
- worker??=new Worker('worker.b34c1eafb538.js');
+ worker??=new Worker('worker.235471faa6d8.js');
  worker.onerror=e=>finish('ERR',e.message||'请检查网络并刷新网页。');
  worker.onmessage=({data:d})=>{
+ if(d.type==='parts'){
+  $('state').textContent='准备编译器 '+d.text.split(' ')[0];
+  report('正在加载编译器',d.text);
+  wait(300000,'ERR','下载暂停，请重新提交以续传。');return
+ }
  if(d.type==='retry')$('state').textContent='网络重试 '+d.n+'/2';
  if(d.type==='load'){
   $('state').textContent='加载 '+Math.round(d.v*100)+'%';
-  wait(180000,'ERR','编译器加载超时，请检查网络后重试。')
+  wait(300000,'ERR','编译器加载超时，请检查网络后重试。')
  }
  if(d.type==='compile'){$('state').textContent='编译中…';report('正在编译','C++17 · WebAssembly');wait(60000,'ERR','编译超时，请简化代码后重试。')}
  if(d.type==='start'){
