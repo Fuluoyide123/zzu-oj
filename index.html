@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>研码 · C++ 机试练习</title>
+<link rel="stylesheet" href="style.47a41c851f5b.css"><link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow"></head>
+<body>
+<header><button class="brand" id="home"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#087964"/><path d="m13 11-7 7 7 7m10-14 7 7-7 7m-3-17-4 20" fill="none" stroke="white" stroke-width="2.4"/></svg>研码 <b>OJ</b></button><span class="divider"></span><button id="all">题库</button><span class="space"></span><small id="local">●　浏览器判题</small><button id="help">使用说明</button></header>
+<main id="catalog">
+<section class="hero"><div><small>C++　 /　机试训练</small><h1>编程题库</h1><div id="progress"></div><div id="track"></div></div><button class="green" id="resume">开始练习　→</button></section>
+<div class="filters"><div id="tabs"><button class="selected">全部</button><button>基础篇 · 87</button><button>提高篇 · 40</button><button>历年真题</button></div><input id="search" type="search" placeholder="搜索题号、原题号或知识点" aria-label="搜索题目"><select id="filter" aria-label="筛选状态"><option>全部状态</option><option>未提交</option><option>待通过</option><option>已通过</option></select></div>
+<section id="years" hidden>
+<div class="yearline"><strong>郑州大学 · 机试真题</strong><span id="yearscore"></span></div>
+<div class="yearline"><div id="yearbuttons"><button data-y="0" class="active">全部年份</button><button data-y="2025">2025</button><button data-y="2024">2024</button><button data-y="2023">2023</button></div>
+<label><input type="checkbox" id="variants"> 同时显示 4 道变体</label></div>
+<details><summary>题目版本与早年回忆</summary><p>主卷按配套 PDF 题册与答案整理，共 6 题。范围不足处补充了本站练习限制，测试数据由本站编写。其他资料中的不同输入输出规则作为变体单列，不计入主卷进度。</p>
+<p>2012 年的回忆提到棋盘路径、字符串与建树、字符串操作。2011 年提到学生信息文件排序及迷径题，2010 年提到从文件读取并处理字符串。原始记录没有完整规则，暂不开放判题。</p></details>
+</section><section class="table"><div class="row th"><span>题号</span><span>题目</span><span>知识点</span><span>难度</span><span>状态</span><span></span></div><div id="rows">加载题库…</div></section>
+<nav id="pages"><span id="total"></span><span class="space"></span><button id="pgPrev">上一页</button><select id="jump" aria-label="跳至指定页"></select><button id="pgNext">下一页</button></nav><footer>研码 OJ　 /　个人整理 · 非校方网站　·　进度保存在当前浏览器</footer>
+</main>
+<main id="pending" hidden><p id="pendingNote" role="status"></p><button id="retry" hidden>重试</button> <a href="#">返回题库</a></main>
+<main id="workspace" hidden>
+<div class="bar"><button id="back">‹　返回题库</button><span id="crumb"></span><span class="space"></span><button id="prev">‹ 上一题</button><button id="next">下一题 ›</button></div>
+<div id="phone"><button id="readTask">题目</button><button id="writeCode">代码与判题</button></div><div class="split">
+<article id="statement"></article>
+<section class="right">
+<div class="editbar"><strong>&lt;/&gt;　C++17</strong><small id="saved"></small><span class="space"></span><button id="reset">重置代码</button></div>
+<div id="editor"></div>
+<div class="toolbar"><small id="state">本地编译 · Clang</small><span class="space"></span><button id="stop" hidden>停止</button><button id="run">▷　运行</button><button class="green" id="submit">提交判题</button></div>
+<div class="console"><div><b>自定义输入</b><button id="sample">填入样例</button><textarea id="stdin" spellcheck="false" aria-label="自定义输入"></textarea></div><div id="report" aria-live="polite"><button id="inspect" hidden>查看详情</button><b id="verdict">运行结果</b><pre id="detail">点击“运行”查看程序输出，或提交全部测试点。</pre></div></div>
+</section></div></main>
+<dialog id="results"><form method="dialog"><button>关闭</button></form><h2 id="score"></h2><div id="points"></div><p id="pointTitle"></p><button id="reuse">填入自定义输入</button><h3>测试输入</h3><pre id="given"></pre><div class="pair"><div>参考输出<pre id="expected"></pre></div><div>实际输出<pre id="actual"></pre></div></div></dialog>
+<dialog id="guide"><h2>使用说明</h2><p>选择题目，在右侧编写含 main 函数的 C++17 程序。使用标准输入输出，不要输出提示语。支持常用 STL 和 bits/stdc++.h。</p><p>“运行”使用自定义输入，不计入成绩。Ctrl + Enter 可快速运行。“提交判题”使用该题的全部测试数据。默认忽略多余空白，图形和列宽题按题意检查空格，答案错误会继续测试，运行异常则提前停止。提交后点击“查看详情”可检查各组输入输出。</p><p>每组执行限时 3 秒，输出限 65,536 个字符。首次运行会下载约 29 MB 的编译工具。需要离线时，联网点击“准备离线练习”，完成后再断网。浏览器后台节流会影响计时。</p><p>代码和通过状态只保存在本机当前浏览器，清理网站数据会丢失记录。这个版本适合自测，测试数据可查看。</p><p>不同域名和浏览器的进度不互通。本平台为个人整理的练习项目，与学校无隶属关系。</p><button id="offline">准备离线练习</button><p id="offnote" role="status">可选 · 下载全站约 30 MB，浏览器清理缓存后需要重新准备。</p><form method="dialog"><button class="green">知道了</button></form></dialog>
+<script src="app.29cd1a51da66.js"></script></body></html>
