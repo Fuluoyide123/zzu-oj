@@ -11860,7 +11860,7 @@ function go(submit){
  function wait(n,s,m){clearTimeout(timer);timer=setTimeout(()=>finish(s,m),n)}
  $('state').textContent='准备编译器…';wait(300000,'ERR','下载超时，请检查网络后重试。');
  try{
- worker??=new Worker('worker.235471faa6d8.js');
+ worker??=new Worker('worker.f81429f4f1e7.js');
  worker.onerror=e=>finish('ERR',e.message||'请检查网络并刷新网页。');
  worker.onmessage=({data:d})=>{
  if(d.type==='parts'){
